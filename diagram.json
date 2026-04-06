@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "author": "Team 3",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "board-esp32-devkit-v1", "id": "esp32", "top": 0, "left": 0, "attrs": {} },
+    { "type": "wokwi-neopixel-strip", "id": "ledstrip", "top": -120, "left": 100, "attrs": { "pixels": "16" } }
+  ],
+  "connections": [
+    [ "esp32:GND.1", "ledstrip:GND", "black", [ "v0" ] ],
+    [ "esp32:VIN", "ledstrip:VCC", "red", [ "v0" ] ],
+    [ "esp32:16", "ledstrip:DIN", "green", [ "v0" ] ]
+  ]
+}
