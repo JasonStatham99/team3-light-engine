@@ -1,12 +1,21 @@
-import machine
+from machine import Pin
+import neopixel
 import time
 
 # Печать маркера запуска для логов
 print("READY: Light Engine system starting...")
 
-# Будущая инициализация WS2812 на GPIO16
-# Будущая инициализация OLED (SDA=21, SCL=22)
+# Инициализация ленты (16 светодиодов на GPIO16)
+NUM_LEDS = 16
+led_pin = Pin(16, Pin.OUT)
+strip = neopixel.NeoPixel(led_pin, NUM_LEDS)
+
+# Тестовая проверка: зажжем первый светодиод зеленым (чтобы видеть работу в Wokwi)
+strip[0] = (0, 255, 0) 
+strip.write()
+
+print(f"Initialized {NUM_LEDS} pixels on GPIO16")
 
 while True:
-    # Основной цикл будет здесь
-    time.sleep(0.1)
+    # Здесь будет логика смены сцен и опрос датчиков
+    time.sleep(0.5)
