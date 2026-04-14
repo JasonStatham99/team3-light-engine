@@ -21,3 +21,6 @@
 * `diagram.json` — схема подключения компонентов.
 * `docs/` — техническая документация проекта.
 * `README.md` — описание проекта.
+
+№ Ссылка на доску с задачами
+* https://github.com/users/OfficialCookie65/projects/2
