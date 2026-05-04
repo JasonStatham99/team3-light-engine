@@ -3,13 +3,12 @@ import neopixel
 import time
 import ssd1306
 
-# Инициализация периферии
 NUM_LEDS = 16
 pixels = neopixel.NeoPixel(Pin(16), NUM_LEDS)
 i2c = I2C(0, scl=Pin(22), sda=Pin(21))
 oled = ssd1306.SSD1306_I2C(128, 64, i2c)
 ldr = ADC(Pin(34))
-ldr.atten(ADC.ATTN_11DB) # Для чтения до 3.3В
+ldr.atten(ADC.ATTN_11DB) # Для чтения 
 
 current_scene = 0
 scenes = ["Rainbow", "Static Red", "Pulse Blue", "Glow White"]
@@ -17,11 +16,11 @@ scenes = ["Rainbow", "Static Red", "Pulse Blue", "Glow White"]
 def get_brightness():
     # Реализация TT_7: Датчик освещенности
     val = ldr.read()
-    return max(10, min(255, 255 - (val // 16))) # Инверсия: темнее вокруг -> ярче лента
+    return max(10, min(255, 255 - (val // 16))) 
 
 def apply_scene(scene_idx, brightness):
     # Реализация TT_3 и RT_6 (Логика и плавность)
-    if scene_idx == 0: # Rainbow
+    if scene_idx == 0: 
         for i in range(NUM_LEDS):
             pixels[i] = (brightness, 0, brightness // 2)
     elif scene_idx == 1:
@@ -48,6 +47,6 @@ while True:
     update_display()
     
     # Эмуляция переключения (для TT_5 позже добавим прерывания)
-    # Сейчас просто меняем сцену каждые 5 секунд для теста
+    # для теста
     time.sleep(5)
     current_scene = (current_scene + 1) % len(scenes)
