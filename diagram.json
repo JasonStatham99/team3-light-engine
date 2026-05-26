@@ -7,7 +7,9 @@
     { "type": "wokwi-neopixel-strip", "id": "ledstrip", "top": -120, "left": 100, "attrs": { "pixels": "16" } },
     { "type": "wokwi-oled-12864-i2c", "id": "oled", "top": 150, "left": 0, "attrs": {} },
     { "type": "wokwi-photoresistor-sensor", "id": "ldr", "top": -50, "left": -150, "attrs": {} },
-    { "type": "wokwi-ky-040", "id": "encoder", "top": 150, "left": 150, "attrs": {} }
+    { "type": "wokwi-ky-040", "id": "encoder", "top": 150, "left": 150, "attrs": {} },
+    { "type": "wokwi-buzzer", "id": "bz1", "top": -150, "left": 0, "attrs": { "volume": "0.1" } },
+    { "type": "wokwi-pushbutton", "id": "btn1", "top": 250, "left": 100, "attrs": { "label": "EMERGENCY" } }
   ],
   "connections": [
     [ "esp32:GND.1", "ledstrip:GND", "black", [ "v0" ] ],
@@ -19,6 +21,10 @@
     [ "esp32:22", "oled:SCL", "yellow", [ "v0" ] ],
     [ "esp32:34", "ldr:AO", "orange", [ "v0" ] ],
     [ "esp32:GND.3", "ldr:GND", "black", [ "v0" ] ],
-    [ "esp32:3V3", "ldr:VCC", "red", [ "v0" ] ]
+    [ "esp32:3V3", "ldr:VCC", "red", [ "v0" ] ],
+    [ "esp32:GND.1", "bz1:GND", "black", [ "v0" ] ],
+    [ "esp32:18", "bz1:SIG", "purple", [ "v0" ] ],
+    [ "esp32:GND.1", "btn1:1.L", "black", [ "v0" ] ],
+    [ "esp32:4", "btn1:2.R", "white", [ "v0" ] ]
   ]
 }
